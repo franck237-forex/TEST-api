@@ -22,6 +22,10 @@ connectDB();
 
 const app = express();
 
+// Active le proxy de confiance (indispensable derrière le proxy Render/Railway)
+// pour que express-rate-limit identifie correctement les clients via X-Forwarded-For
+app.set('trust proxy', 1);
+
 // === Middlewares de sécurité ===
 app.use(helmet());
 app.use(compression());
@@ -37,6 +41,7 @@ const clientOrigins = (process.env.CLIENT_URL || '')
 app.use(cors({
     origin: [
         ...clientOrigins,
+        'https://to-do-list15.vercel.app',
         'https://todo-app-frontend-m9nha08pz-to-do-list15.vercel.app',
         'https://todo-app-frontend-btem.vercel.app',
         'https://todo-app-9vop.vercel.app',
